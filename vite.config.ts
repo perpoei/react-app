@@ -1,7 +1,11 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
+
+// 使用 loadEnv 加载环境变量
+const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd())
+console.log('env', env)
 
 // https://vite.dev/config/
 export default defineConfig({

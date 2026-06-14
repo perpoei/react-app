@@ -1,11 +1,25 @@
 import axios from 'axios'
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 
+// 环境配置
+const ENV_CONFIG = {
+    development: '/api/travel', // 使用 Vite 代理
+    production: import.meta.env.VITE_API_BASE_URL,
+}
+
+const currentEnv = import.meta.env.MODE as keyof typeof ENV_CONFIG
+const baseurl = ENV_CONFIG[currentEnv] || ENV_CONFIG.development
+
+// 调试信息
+console.log('=== 环境配置 ===')
+console.log('Mode:', currentEnv)
+console.log('BaseURL:', baseurl)
+console.log('VITE_API_BASE_URL:', import.meta.env.VITE_API_BASE_URL)
+console.log('================')
+
 const request = axios.create({
-    // 使用相对路径，让请求通过 Vite 代理转发到后端
-    // Vite 代理配置：/api/travel -> http://127.0.0.1:3300
-    baseURL: '/api/travel',
-    timeout: 200000,
+    baseURL: baseurl,
+    timeout: 300000,
     headers: {
         'Content-Type': 'application/json'
     }
