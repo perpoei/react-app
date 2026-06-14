@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+.mine-container {
+    @apply w-full h-screen flex flex-col bg-gray-50;
+}
+
+.mine-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    @apply pt-20 pb-12 px-6; /* pt-20 为 fixed NavBar 留出空间 */
+}
+
+.user-info-section {
+    @apply flex items-center;
+}
+
+.avatar-container {
+    @apply relative mr-4;
+}
+
+.avatar {
+    @apply w-20 h-20 rounded-full bg-white/20 flex items-center justify-center text-4xl;
+}
+
+.camera-icon {
+    @apply absolute bottom-0 right-0 w-6 h-6 rounded-full bg-black/50 flex items-center justify-center text-xs;
+}
+
+.user-details {
+    @apply flex-1;
+}
+
+.user-name {
+    @apply text-white text-xl font-semibold mb-1;
+}
+
+.user-phone {
+    @apply text-white text-sm opacity-80;
+}
+
+.mine-content {
+    @apply flex-1 px-4 -mt-4;
+}
+
+.menu-section {
+    @apply bg-white rounded-xl overflow-hidden shadow-sm;
+}
+
+.menu-item {
+    @apply px-4 py-4 border-b border-gray-100 last:border-b-0;
+}
+
+.menu-item .rv-cell__left-icon {
+    @apply mr-3;
+}
+
+.menu-item .rv-cell__title {
+    @apply text-base;
+}
+
+.logout-section {
+    @apply mt-8 mb-8;
+}
+
+.logout-button {
+    @apply bg-red-500 border-red-500 text-white font-medium;
+}
+
+.logout-button:active {
+    @apply bg-red-600 border-red-600;
+}
