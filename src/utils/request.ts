@@ -58,7 +58,7 @@ export async function fetchStream(url: string, data: any, onChunk: (chunk: any) 
     const controller = new AbortController();
 
     try {
-        const response = await fetch(`/api/travel/${url}`, {
+        const response = await fetch(`${baseurl}/${url}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
