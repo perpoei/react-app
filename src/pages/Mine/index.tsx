@@ -1,16 +1,43 @@
-import { NavBar, Cell, Button } from 'react-vant';
+import { Cell, Button } from 'react-vant';
+import React, { useState, useRef } from 'react';
 import { StarO, ClockO, SettingO, InfoO, Description } from '@react-vant/icons';
 import { useDispatch } from 'react-redux';
 import { logout } from '@/store/modules/user';
 import '@/styles/Mine/index.css';
 
 const userInfo = {
-    name: 'Coder',
-    phone: '18888888888'
+    name: 'sngsng',
+    phone: '18350981234'
 };
 
 export default function Mine() {
     const dispatch = useDispatch();
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const target = event.target;
+        if (target && target.files && target.files.length > 0) {
+            const file = target.files[0];
+            console.log('后端需要的真正文件: ', file);
+            //生成用于本地预览的url
+            const url = URL.createObjectURL(file);
+            console.log('avatar url: ', url)
+            setPreviewUrl(url);
+
+            // 在这里可以进行图片压缩或上传操作
+            // compressAndUpload(file);
+
+            // 重要：清理URL以防止内存泄漏
+            return () => URL.revokeObjectURL(url);
+        }
+        setPreviewUrl(null)
+    }
+
+    const handleButtonClick = () => {
+        console.log(fileInputRef.current);
+        fileInputRef.current && fileInputRef.current.click();
+    };
 
     /** 退出登录 */
     const handleLogout = () => {
@@ -33,7 +60,7 @@ export default function Mine() {
             icon: <ClockO style={{ fontSize: '1.2rem' }} />,
             onClick: () => console.log('历史记录')
         },
-    
+
         {
             title: '关于我们',
             icon: <InfoO style={{ fontSize: '1.2rem' }} />,
@@ -48,21 +75,29 @@ export default function Mine() {
 
     return (
         <div className="mine-container">
-            <NavBar
-                title="个人中心"
-                fixed
-                leftArrow={false}
+
+            {/* 隐藏的原生文件选择器 */}
+            <input
+                type="file"
+                accept="image/*"
+                ref={fileInputRef}
+                style={{ display: 'none' }}
+                onChange={handleFileChange}
             />
 
             <div className="mine-header">
                 <div className="user-info-section">
-                    <div className="avatar-container">
+                    <div className="avatar-container" onClick={handleButtonClick}>
                         <div className="avatar">
-                            👤
+                            {
+                                previewUrl ? <img className='avatar-img' src={previewUrl} alt="avatar" /> : 
+                                <div>👤</div>
+                            }
                         </div>
                         <div className="camera-icon">
                             📷
                         </div>
+
                     </div>
                     <div className="user-details">
                         <h2 className="user-name">{userInfo.name}</h2>
@@ -71,7 +106,6 @@ export default function Mine() {
                 </div>
             </div>
 
-            {/* Menu Items */}
             <div className="mine-content">
                 <div className="menu-section">
                     {menuItems.map((item, index) => (
@@ -86,7 +120,6 @@ export default function Mine() {
                     ))}
                 </div>
 
-                {/* Logout Button */}
                 <div className="logout-section">
                     <Button
                         block
